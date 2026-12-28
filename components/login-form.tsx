@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Flower2, LoaderCircle, Mail, ShieldCheck } from "lucide-react";
 export default function LoginForm() {
@@ -15,7 +16,7 @@ export default function LoginForm() {
         ? await supabase.auth.signInWithPassword({ email, password })
         : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/auth/callback` } });
       if (result.error) throw result.error;
-      if (mode === "signup" && !result.data.session) setMessage("Account created. Check your email to confirm your address, then sign in.");
+      if (mode === "signup" && !result.data.session) setMessage("Account created. Confirm your email, then return here to sign in.");
       else window.location.href = "/dashboard";
     } catch (err) { setMessage(err instanceof Error ? err.message : "Unable to authenticate. Please try again."); }
     finally { setBusy(false); }
@@ -37,7 +38,7 @@ export default function LoginForm() {
         <button className="btn-primary w-full" disabled={busy}>{busy ? <LoaderCircle className="h-4 w-4 animate-spin"/> : <ShieldCheck className="h-4 w-4"/>}{busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}</button>
         <p className="text-center text-sm text-muted">{mode === "signin" ? "New to Smart Hive Companion?" : "Already have an account?"} <button type="button" className="font-semibold text-forest-700 underline" onClick={()=>{setMode(mode === "signin" ? "signup" : "signin");setMessage("")}}>{mode === "signin" ? "Create an account" : "Sign in"}</button></p>
       </form>
-      <p className="mt-6 text-center text-xs leading-relaxed text-muted">Your records are private to your account. An internet connection is required to use this workspace. Illustrative photography is not evidence of a pilot apiary.</p>
+      <div className="mt-5 text-center"><Link href="/demo" className="font-semibold text-forest-700 underline">Explore a fictional sample workspace (no account)</Link></div><p className="mt-6 text-center text-xs leading-relaxed text-muted">Your records are private to your account. An internet connection is required to use this workspace. Illustrative photography is not evidence of a pilot apiary.</p>
     </div></section>
   </main>;
 }

@@ -44,3 +44,5 @@ Do not leave the bracketed items blank in the final competition submission. Do n
 ### Integration update — 28 December 2026
 
 AI assistance recovered the event-period source, resolved dependency installation, upgraded vulnerable production dependencies, fixed the server session cookie callback and lint configuration, improved form types and task/checklist/CSV behavior, and prepared and ran verification. The participant must review and understand these changes before submitting. No attendance codes or personal workshop takeaways were generated; workshop claims are the participant’s responsibility.
+
+AI also assisted with the labelled public sample tour; the demo is separate from the real authenticated workspace and never writes to the database. Live API testing used two synthetic email aliases with fictional records.

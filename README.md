@@ -2,7 +2,7 @@
 
 **A connected record-keeping workspace for smallholder beekeepers.**
 
-> Build status (28 December 2026): recovered event-period source, installed pinned dependencies, fixed session cookie compatibility and record-management defects, and verified production build, TypeScript, domain tests, and Supabase owner isolation. Live browser sign-in and deployed user flows remain to be verified. All QA records are fictional; no pilot or user impact is claimed.
+> Build status (28 December 2026): event-period source recovered and integrated, pinned patched dependencies, verified production build, TypeScript and nine domain/demo tests, and verified two confirmed synthetic test accounts against the live Supabase data API. Production deployment: [Smart Hive Companion](https://smart-hive-companion.vercel.app). Browser-level sample walkthrough is separately labelled and does not store real records. No actual user impact or pilot is claimed. Public repo visibility and final video/submission are pending review.
 
 Smart Hive Companion helps an apiary manager organise apiaries, register hives, record inspections, plan and document harvests, and track follow-up actions in one authenticated web application.
 
@@ -13,6 +13,8 @@ Smart Hive Companion helps an apiary manager organise apiaries, register hives, 
 Hive care depends on regular observation and follow-through. When inspection notes are scattered across notebooks or memory, it can be difficult to review a particular colony's history, remember a follow-up visit, or prepare a useful record for an extension discussion. Smart Hive Companion provides a structured digital record for that work.
 
 ## Features
+
+- Public fictional sample tour: try an inspection and follow-up without creating an account; data resets on refresh and is never sent to Supabase. The real workspace is connected and authenticated.
 
 - Email/password account registration and sign-in through Supabase Auth.
 - User-owned apiary profiles and hive register.

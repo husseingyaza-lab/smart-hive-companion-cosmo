@@ -24,7 +24,7 @@ A key design challenge was keeping the application useful without overstating wh
 
 ## Accomplishments that matter
 
-The MVP brings apiary setup, hive registration, inspection history, harvest records, follow-up actions and community export into one workflow. It is designed for mobile-first use and a connected account model, with explicit privacy boundaries and a clear record of what the application does not do. The 28 December production build, TypeScript check and seven domain tests passed. A rollback-only live database test verified isolation between two synthetic owners; no real users or impact metrics are claimed. Live application access and end-to-end flows must be verified before submission.
+The MVP brings apiary setup, hive registration, inspection history, harvest records, follow-up actions and community export into one workflow. It is designed for mobile-first use and a connected account model, with explicit privacy boundaries and a clear record of what the application does not do. The 28 December production build, TypeScript check and nine domain/demo tests passed. Two confirmed synthetic accounts tested five record types and cross-account data isolation using the live API. Authenticated production routes returned HTTP 200. A separately labelled fictional sample tour allows judges to try the inspection workflow without sharing any real data. No field validation or measured impact is claimed.
 
 ## What's next
 

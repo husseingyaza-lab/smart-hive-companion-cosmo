@@ -87,7 +87,7 @@ export default function Workspace({initialView}:{initialView:ViewKey}){
     {showForm&&<RecordForm view={view} editing={editing} apiaries={apiaries} hives={hives} busy={busy} onClose={closeForm} onSave={save}/>}
   </div>;
 }
-function Dashboard({apiaries,hives,inspections,harvests,tasks,overdue,hiveName,onAdd}:{apiaries:Apiary[];hives:Hive[];inspections:Inspection[];harvests:Harvest[];tasks:Task[];overdue:Task[];hiveName:(id:string)=>string;onAdd:()=>void}){
+export function Dashboard({apiaries,hives,inspections,harvests,tasks,overdue,hiveName,onAdd}:{apiaries:Apiary[];hives:Hive[];inspections:Inspection[];harvests:Harvest[];tasks:Task[];overdue:Task[];hiveName:(id:string)=>string;onAdd:()=>void}){
   const open=tasks.filter(t=>t.status==="open"); const concerns=inspections.filter(i=>i.concern_flags?.length>0).slice(0,3); const recent=inspections.slice(0,4);
   return <div className="space-y-6">
     <section className="relative min-h-[250px] overflow-hidden rounded-[28px] bg-forest-900 text-white"><Image src="https://images.unsplash.com/photo-1758522965213-78cef40679bd?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1800" alt="Beekeeper examining a honeycomb frame in a sunlit apiary" fill priority className="object-cover opacity-55"/><div className="absolute inset-0 bg-gradient-to-r from-forest-900 via-forest-900/75 to-forest-900/10"/><div className="relative z-10 flex min-h-[250px] flex-col items-start justify-center p-7 md:p-10"><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.22em] text-honey-200"><Sparkles className="h-4 w-4"/>Care for every colony</p><h2 className="mt-3 max-w-xl text-3xl font-bold leading-tight md:text-4xl">Your apiary, thoughtfully organised.</h2><p className="mt-3 max-w-lg text-sm leading-relaxed text-white/80">Keep hive histories, inspections and next steps together so every visit is more informed.</p><button onClick={onAdd} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-honey-400 px-4 py-2.5 text-sm font-bold text-forest-900 hover:bg-honey-300"><Plus className="h-4 w-4"/>Add a record</button></div></section>
@@ -98,7 +98,7 @@ function Dashboard({apiaries,hives,inspections,harvests,tasks,overdue,hiveName,o
   </div>;
 }
 function BoxesIcon(props:LucideProps){return <Sprout {...props}/>};function PackageCheckIcon(props:LucideProps){return <CheckCircle2 {...props}/>};
-function RecordForm({view,editing,apiaries,hives,busy,onClose,onSave}:{view:ViewKey;editing:RecordRow|null;apiaries:Apiary[];hives:Hive[];busy:boolean;onClose:()=>void;onSave:(table:string,payload:Record<string,unknown>,id?:string)=>void}){
+export function RecordForm({view,editing,apiaries,hives,busy,onClose,onSave}:{view:ViewKey;editing:RecordRow|null;apiaries:Apiary[];hives:Hive[];busy:boolean;onClose:()=>void;onSave:(table:string,payload:Record<string,unknown>,id?:string)=>void}){
   const [values,setValues]=useState<FormValues>(()=>{
     const defaults:FormValues={name:"",district:"",subcounty:"",notes:"",apiary_id:apiaries[0]?.id??"",label:"",hive_type:"Langstroth",installed_on:"",hive_id:hives[0]?.id??"",inspected_at:new Date().toISOString().slice(0,16),activity_status:"normal",brood_observations:"not assessed",stores_status:"uncertain",concern_flags:[],action_required:false,follow_up_due_at:"",status:view==="tasks"?"open":"planned",harvested_at:today(),quantity:"",quantity_unit:"kg",method:"",readiness_checklist:{},readiness_notes:"",title:"",description:"",due_at:"",priority:"normal"};
     if(!editing) return defaults;
